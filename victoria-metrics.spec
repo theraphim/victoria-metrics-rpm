@@ -3,7 +3,7 @@
 
 %global forgeurl https://github.com/VictoriaMetrics/VictoriaMetrics
 Name:     VictoriaMetrics
-Version:  1.156.0
+Version:  1.158.0
 %forgemeta
 Release:  %autorelease
 Summary:  High-performance, cost-effective and scalable time series database
