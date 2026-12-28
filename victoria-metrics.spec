@@ -7,15 +7,17 @@ Version:  1.158.0
 %forgemeta
 Release:  %autorelease
 Summary:  High-performance, cost-effective and scalable time series database
-License:  Proprietary
+License:  Apache-2.0
 URL:      https://victoriametrics.com/
 Source:  %{forgesource}
 Source100: victoria-metrics.service
 Source200: victoria-metrics.sysusers
 Source300: victoria-metrics.sysconfig
 Source400: victoria-metrics-scrape.yml
+BuildRequires:  gcc
+BuildRequires:  golang
+BuildRequires:  make
 BuildRequires:  systemd-rpm-macros
-%{?sysusers_requires_compat}
 
 %description
 High-performance, cost-effective and scalable time series database.
@@ -25,9 +27,6 @@ High-performance, cost-effective and scalable time series database.
 
 %build
 make BUILDINFO_TAG=%{version} victoria-metrics vmagent vmalert vmalert-tool vmauth vmbackup vmrestore vmctl
-
-%pre
-%sysusers_create_compat %{SOURCE200}
 
 %post
 %systemd_post victoria-metrics.service
@@ -66,8 +65,8 @@ make BUILDINFO_TAG=%{version} victoria-metrics vmagent vmalert vmalert-tool vmau
 %{_bindir}/vmctl
 %dir %attr(-,victoria-metrics,victoria-metrics) %{_sharedstatedir}/victoria-metrics
 
-%license 
-%doc 
+%license LICENSE
+%doc README.md
 
 %changelog
 %autochangelog
