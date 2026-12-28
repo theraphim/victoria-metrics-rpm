@@ -9,8 +9,9 @@ StartLimitInterval=0
 Restart=on-failure
 RestartSec=10
 EnvironmentFile=-/etc/sysconfig/victoria-metrics
-ExecStart=/usr/bin/victoria-metrics -storageDataPath=/var/lib/victoria-metrics -retentionPeriod=10y -enableTCP6 $VM_SCRAPE_OPTIONS
-ExecStop=/bin/kill -s SIGINT $MAINPID
+ExecStart=/usr/libexec/victoria-metrics/start /var/lib/victoria-metrics /usr/bin/victoria-metrics -storageDataPath=/var/lib/victoria-metrics -retentionPeriod=10y -enableTCP6 -memory.allowedPercent=20 $VM_SCRAPE_OPTIONS $VM_EXTRA_OPTS
+ExecReload=/bin/kill -HUP $MAINPID
+TimeoutStopSec=5min
 LimitNOFILE=65536
 LimitNPROC=32000
 User=victoria-metrics
@@ -30,7 +31,8 @@ ProtectHome=true
 ProtectKernelLogs=true
 ProtectKernelModules=true
 ProtectKernelTunables=true
-ProtectSystem=full
+ProtectSystem=strict
+StateDirectory=victoria-metrics
 RemoveIPC=true
 RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 RestrictRealtime=true

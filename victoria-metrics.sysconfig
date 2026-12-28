@@ -1,1 +1,7 @@
 VM_SCRAPE_OPTIONS="-promscrape.config=/etc/victoria-metrics/scrape.yml"
+
+# Extra flags; they are added last, so they override the ones in the unit.
+VM_EXTRA_OPTS=
+
+# Stop accepting data when less than this much of the filesystem is free.
+MIN_FREE_PERCENT=20
