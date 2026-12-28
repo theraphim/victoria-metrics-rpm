@@ -1,0 +1,41 @@
+[Unit]
+Description=VictoriaMetrics metrics collection agent
+After=network.target
+
+[Service]
+Type=simple
+Restart=on-failure
+RestartSec=10
+Environment=VMAGENT_LISTEN=127.0.0.1:8429
+Environment=VMAGENT_REMOTE_WRITE_URL=http://127.0.0.1:8428/api/v1/write
+EnvironmentFile=-/etc/sysconfig/vmagent
+ExecStart=/usr/bin/vmagent -enableTCP6 -memory.allowedPercent=20 -httpListenAddr=${VMAGENT_LISTEN} -remoteWrite.url=${VMAGENT_REMOTE_WRITE_URL} -remoteWrite.tmpDataPath=/var/lib/vmagent -remoteWrite.maxDiskUsagePerURL=1GB -promscrape.config=/etc/victoria-metrics/vmagent.yml $VMAGENT_EXTRA_OPTS
+ExecReload=/bin/kill -HUP $MAINPID
+TimeoutStopSec=5min
+LimitNOFILE=65536
+User=vmagent
+Group=vmagent
+
+CapabilityBoundingSet=~CAP_BLOCK_SUSPEND CAP_BPF CAP_CHOWN CAP_MKNOD CAP_NET_RAW CAP_PERFMON CAP_SYS_BOOT CAP_SYS_CHROOT CAP_SYS_MODULE CAP_SYS_NICE CAP_SYS_PACCT CAP_SYS_PTRACE CAP_SYS_TIME CAP_SYS_TTY_CONFIG CAP_SYSLOG CAP_WAKE_ALARM
+CapabilityBoundingSet=~CAP_SYS_ADMIN CAP_NET_ADMIN CAP_SETGID CAP_SETUID CAP_SETPCAP
+LockPersonality=true
+MemoryDenyWriteExecute=true
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+PrivateUsers=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=strict
+StateDirectory=vmagent
+RemoveIPC=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictRealtime=true
+SystemCallFilter=~@aio:EPERM @chown:EPERM @clock:EPERM @cpu-emulation:EPERM @debug:EPERM @ipc:EPERM @keyring:EPERM @memlock:EPERM @module:EPERM @mount:EPERM @obsolete:EPERM @pkey:EPERM @privileged:EPERM @raw-io:EPERM @reboot:EPERM @resources:EPERM @sandbox:EPERM @setuid:EPERM @swap:EPERM @timer:EPERM
+
+[Install]
+WantedBy=multi-user.target

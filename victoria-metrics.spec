@@ -15,6 +15,14 @@ Source200: victoria-metrics.sysusers
 Source300: victoria-metrics.sysconfig
 Source500: victoria-metrics-start.sh
 Source400: victoria-metrics-scrape.yml
+Source600: vmagent.service
+Source601: vmagent.sysconfig
+Source610: vmalert.service
+Source611: vmalert.sysconfig
+Source620: vmauth.service
+Source621: vmauth.sysconfig
+Source700: vmagent.yml
+Source701: auth.yml
 BuildRequires:  gcc
 BuildRequires:  golang
 BuildRequires:  make
@@ -30,13 +38,13 @@ High-performance, cost-effective and scalable time series database.
 make BUILDINFO_TAG=%{version} victoria-metrics vmagent vmalert vmalert-tool vmauth vmbackup vmrestore vmctl
 
 %post
-%systemd_post victoria-metrics.service
+%systemd_post victoria-metrics.service vmagent.service vmalert.service vmauth.service
 
 %preun
-%systemd_preun victoria-metrics.service
+%systemd_preun victoria-metrics.service vmagent.service vmalert.service vmauth.service
 
 %postun
-%systemd_postun_with_restart victoria-metrics.service
+%systemd_postun_with_restart victoria-metrics.service vmagent.service vmalert.service vmauth.service
 
 %install
 %{__install} -m 0644 -v -D -t %{buildroot}%{_unitdir} %{SOURCE100}
@@ -51,9 +59,30 @@ make BUILDINFO_TAG=%{version} victoria-metrics vmagent vmalert vmalert-tool vmau
 
 %{__install} -d %{buildroot}%{_sysconfdir}/victoria-metrics
 %{__install} -p -D -m 0644 %{SOURCE400} %{buildroot}%{_sysconfdir}/victoria-metrics/scrape.yml
+%{__install} -p -D -m 0644 %{SOURCE600} %{buildroot}%{_unitdir}/vmagent.service
+%{__install} -p -D -m 0644 %{SOURCE601} %{buildroot}%{_sysconfdir}/sysconfig/vmagent
+%{__install} -d -m 0755 %{buildroot}%{_sharedstatedir}/vmagent
+%{__install} -p -D -m 0644 %{SOURCE610} %{buildroot}%{_unitdir}/vmalert.service
+%{__install} -p -D -m 0644 %{SOURCE611} %{buildroot}%{_sysconfdir}/sysconfig/vmalert
+%{__install} -p -D -m 0644 %{SOURCE620} %{buildroot}%{_unitdir}/vmauth.service
+%{__install} -p -D -m 0644 %{SOURCE621} %{buildroot}%{_sysconfdir}/sysconfig/vmauth
+%{__install} -p -D -m 0644 %{SOURCE700} %{buildroot}%{_sysconfdir}/victoria-metrics/vmagent.yml
+%{__install} -p -D -m 0640 %{SOURCE701} %{buildroot}%{_sysconfdir}/victoria-metrics/auth.yml
+%{__install} -d -m 0755 %{buildroot}%{_sysconfdir}/victoria-metrics/rules
 
 %files
-%config(noreplace) %{_sysconfdir}/victoria-metrics
+%{_unitdir}/vmagent.service
+%config(noreplace) %{_sysconfdir}/sysconfig/vmagent
+%dir %attr(-,vmagent,vmagent) %{_sharedstatedir}/vmagent
+%{_unitdir}/vmalert.service
+%config(noreplace) %{_sysconfdir}/sysconfig/vmalert
+%{_unitdir}/vmauth.service
+%config(noreplace) %{_sysconfdir}/sysconfig/vmauth
+%dir %{_sysconfdir}/victoria-metrics
+%dir %{_sysconfdir}/victoria-metrics/rules
+%config(noreplace) %{_sysconfdir}/victoria-metrics/scrape.yml
+%config(noreplace) %{_sysconfdir}/victoria-metrics/vmagent.yml
+%config(noreplace) %attr(0640,root,vmauth) %{_sysconfdir}/victoria-metrics/auth.yml
 %config(noreplace) %{_sysconfdir}/sysconfig/victoria-metrics
 %{_sysusersdir}/victoria-metrics.conf
 %{_unitdir}/victoria-metrics.service

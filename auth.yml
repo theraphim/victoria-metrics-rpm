@@ -1,0 +1,8 @@
+# See https://docs.victoriametrics.com/victoriametrics/vmauth/
+# No users are defined, so every request is rejected. Example:
+#
+# users:
+# - username: grafana
+#   password: change-me
+#   url_prefix: http://127.0.0.1:8428
+users: []

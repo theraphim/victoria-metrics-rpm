@@ -1,0 +1,4 @@
+# Uncomment to change the defaults.
+#VMAGENT_LISTEN=127.0.0.1:8429
+#VMAGENT_REMOTE_WRITE_URL=http://127.0.0.1:8428/api/v1/write
+#VMAGENT_EXTRA_OPTS=

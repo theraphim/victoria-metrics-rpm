@@ -1,2 +1,5 @@
 #Type Name   ID  GECOS                        Home directory  Shell
 u   victoria-metrics -       "VictoriaMetrics"       /run/victoria-metrics    /sbin/nologin
+u   vmagent -       "vmagent"       /run/vmagent    /sbin/nologin
+u   vmalert -       "vmalert"       /run/vmalert    /sbin/nologin
+u   vmauth -       "vmauth"       /run/vmauth    /sbin/nologin

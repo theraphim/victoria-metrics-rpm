@@ -1,0 +1,41 @@
+[Unit]
+Description=VictoriaMetrics alerting and recording rules
+After=network.target
+
+[Service]
+Type=simple
+Restart=on-failure
+RestartSec=10
+Environment=VMALERT_LISTEN=127.0.0.1:8880
+Environment=VMALERT_DATASOURCE_URL=http://127.0.0.1:8428
+Environment=VMALERT_NOTIFIER_OPTS=-notifier.blackhole
+EnvironmentFile=-/etc/sysconfig/vmalert
+ExecStart=/usr/bin/vmalert -enableTCP6 -memory.allowedPercent=20 -httpListenAddr=${VMALERT_LISTEN} -datasource.url=${VMALERT_DATASOURCE_URL} -remoteRead.url=${VMALERT_DATASOURCE_URL} -remoteWrite.url=${VMALERT_DATASOURCE_URL} -rule=/etc/victoria-metrics/rules/*.yml $VMALERT_NOTIFIER_OPTS $VMALERT_EXTRA_OPTS
+ExecReload=/bin/kill -HUP $MAINPID
+TimeoutStopSec=5min
+LimitNOFILE=65536
+User=vmalert
+Group=vmalert
+
+CapabilityBoundingSet=~CAP_BLOCK_SUSPEND CAP_BPF CAP_CHOWN CAP_MKNOD CAP_NET_RAW CAP_PERFMON CAP_SYS_BOOT CAP_SYS_CHROOT CAP_SYS_MODULE CAP_SYS_NICE CAP_SYS_PACCT CAP_SYS_PTRACE CAP_SYS_TIME CAP_SYS_TTY_CONFIG CAP_SYSLOG CAP_WAKE_ALARM
+CapabilityBoundingSet=~CAP_SYS_ADMIN CAP_NET_ADMIN CAP_SETGID CAP_SETUID CAP_SETPCAP
+LockPersonality=true
+MemoryDenyWriteExecute=true
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+PrivateUsers=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=strict
+RemoveIPC=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictRealtime=true
+SystemCallFilter=~@aio:EPERM @chown:EPERM @clock:EPERM @cpu-emulation:EPERM @debug:EPERM @ipc:EPERM @keyring:EPERM @memlock:EPERM @module:EPERM @mount:EPERM @obsolete:EPERM @pkey:EPERM @privileged:EPERM @raw-io:EPERM @reboot:EPERM @resources:EPERM @sandbox:EPERM @setuid:EPERM @swap:EPERM @timer:EPERM
+
+[Install]
+WantedBy=multi-user.target

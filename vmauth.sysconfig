@@ -1,0 +1,3 @@
+# Uncomment to change the defaults.
+#VMAUTH_LISTEN=127.0.0.1:8427
+#VMAUTH_EXTRA_OPTS=

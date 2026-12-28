@@ -1,0 +1,5 @@
+# Uncomment to change the defaults.
+#VMALERT_LISTEN=127.0.0.1:8880
+#VMALERT_DATASOURCE_URL=http://127.0.0.1:8428
+#VMALERT_NOTIFIER_OPTS=-notifier.blackhole
+#VMALERT_EXTRA_OPTS=
