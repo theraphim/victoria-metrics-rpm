@@ -3,5 +3,6 @@ VM_SCRAPE_OPTIONS="-promscrape.config=/etc/victoria-metrics/scrape.yml"
 # Extra flags; they are added last, so they override the ones in the unit.
 VM_EXTRA_OPTS=
 
-# Stop accepting data when less than this much of the filesystem is free.
-MIN_FREE_PERCENT=20
+# Stop accepting data when less than this much disk space is free.
+# A size, not a percentage: for 20% of a 2TB disk use 400GB.
+#VM_MIN_FREE_DISK=10GB

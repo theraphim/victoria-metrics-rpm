@@ -13,7 +13,6 @@ Source:  %{forgesource}
 Source100: victoria-metrics.service
 Source200: victoria-metrics.sysusers
 Source300: victoria-metrics.sysconfig
-Source500: victoria-metrics-start.sh
 Source400: victoria-metrics-scrape.yml
 Source600: vmagent.service
 Source601: vmagent.sysconfig
@@ -48,7 +47,6 @@ make BUILDINFO_TAG=%{version} victoria-metrics vmagent vmalert vmalert-tool vmau
 
 %install
 %{__install} -m 0644 -v -D -t %{buildroot}%{_unitdir} %{SOURCE100}
-%{__install} -p -D -m 0755 %{SOURCE500} %{buildroot}%{_libexecdir}/victoria-metrics/start
 
 %{__install} -m 0755 -v -D -t %{buildroot}%{_bindir} bin/victoria-metrics bin/vmagent bin/vmalert bin/vmalert-tool bin/vmauth bin/vmbackup bin/vmrestore bin/vmctl
 %{__install} -p -D -m 0644 %{SOURCE200} %{buildroot}%{_sysusersdir}/victoria-metrics.conf
@@ -86,7 +84,6 @@ make BUILDINFO_TAG=%{version} victoria-metrics vmagent vmalert vmalert-tool vmau
 %config(noreplace) %{_sysconfdir}/sysconfig/victoria-metrics
 %{_sysusersdir}/victoria-metrics.conf
 %{_unitdir}/victoria-metrics.service
-%{_libexecdir}/victoria-metrics/
 %{_bindir}/victoria-metrics
 %{_bindir}/vmagent
 %{_bindir}/vmalert
